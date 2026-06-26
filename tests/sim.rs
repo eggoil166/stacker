@@ -1,9 +1,9 @@
 use std::path::Path;
 
 use serde::Deserialize;
-use stacker::engine::board::BOARD_ROWS;
-use stacker::replay::load_recording;
-use stacker::sim::{ReplaySimulator, simulate};
+use rsstacker::engine::board::BOARD_ROWS;
+use rsstacker::replay::load_recording;
+use rsstacker::sim::{ReplaySimulator, simulate};
 
 #[derive(Deserialize)]
 struct SimResult {

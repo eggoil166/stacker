@@ -1,6 +1,6 @@
 use serde::Deserialize;
-use stacker::engine::board::Board;
-use stacker::engine::prng::generate_sequence;
+use rsstacker::engine::board::Board;
+use rsstacker::engine::prng::generate_sequence;
 
 #[derive(Deserialize)]
 struct BoardCase {

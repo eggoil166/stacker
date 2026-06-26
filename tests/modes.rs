@@ -1,5 +1,5 @@
-use stacker::config::Config;
-use stacker::modes::{
+use rsstacker::config::Config;
+use rsstacker::modes::{
     Game, GameStats, Mode, Outcome, SCORE_ATTACK_TIME_FRAMES, outcome_for, stat_lines_for,
     summary_lines_for,
 };

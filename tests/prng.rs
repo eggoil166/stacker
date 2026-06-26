@@ -1,5 +1,5 @@
 use serde::Deserialize;
-use stacker::engine::prng::generate_sequence;
+use rsstacker::engine::prng::generate_sequence;
 
 #[derive(Deserialize)]
 struct PrngCase {

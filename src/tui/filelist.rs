@@ -38,7 +38,7 @@ mod tests {
 
     #[test]
     fn finds_recording_files_recursively_sorted_and_deduped() {
-        let base = std::env::temp_dir().join(format!("stacker_filelist_{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("rsstacker_filelist_{}", std::process::id()));
         let sub = base.join("sub");
         fs::create_dir_all(&sub).unwrap();
         fs::write(base.join("b.recording"), b"x").unwrap();

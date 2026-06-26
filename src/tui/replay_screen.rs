@@ -247,7 +247,7 @@ fn draw_help(frame: &mut Frame) {
         Line::from("Home/End   jump to start / end"),
         Line::from("?          toggle this help"),
         Line::from("Esc        back to menu"),
-        Line::from("q          quit stacker"),
+        Line::from("q          quit rsstacker"),
     ];
     frame.render_widget(
         Paragraph::new(Text::from(lines))

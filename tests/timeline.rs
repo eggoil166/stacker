@@ -1,8 +1,8 @@
 use std::path::Path;
 
-use stacker::replay::load_recording;
-use stacker::sim::simulate;
-use stacker::tui::timeline::ReplayTimeline;
+use rsstacker::replay::load_recording;
+use rsstacker::sim::simulate;
+use rsstacker::tui::timeline::ReplayTimeline;
 
 #[test]
 fn timeline_reproduces_simulation_and_locks() {

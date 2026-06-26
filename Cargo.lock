@@ -1236,6 +1236,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 
 [[package]]
+name = "rsstacker"
+version = "0.1.0"
+dependencies = [
+ "device_query",
+ "dirs",
+ "flate2",
+ "ratatui",
+ "serde",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
 name = "rustc_version"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1398,19 +1411,6 @@ name = "smallvec"
 version = "1.15.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ed6a63f02c8539c91a8685a86f4099661ba3da017932f6ebbea6de3f0fa7c90"
-
-[[package]]
-name = "stacker"
-version = "0.1.0"
-dependencies = [
- "device_query",
- "dirs",
- "flate2",
- "ratatui",
- "serde",
- "serde_json",
- "toml",
-]
 
 [[package]]
 name = "static_assertions"

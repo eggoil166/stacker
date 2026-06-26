@@ -31,7 +31,7 @@ pub fn info_lines(config: &Config) -> Vec<String> {
         "Keybinds".to_string(),
         "  Left/Right move · Down soft · Space hard · X/Up CW · Z CCW · A 180 · C hold".to_string(),
         String::new(),
-        "Edit the file above and restart stacker to apply changes.".to_string(),
+        "Edit the file above and restart rsstacker to apply changes.".to_string(),
     ]
 }
 
@@ -81,6 +81,6 @@ mod tests {
         assert!(text.contains("config.toml"));
         assert!(text.contains("ARR") && text.contains("DAS"));
         assert!(text.contains("Palette"));
-        assert!(text.contains("restart stacker"));
+        assert!(text.contains("restart rsstacker"));
     }
 }

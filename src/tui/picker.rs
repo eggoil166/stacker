@@ -112,7 +112,7 @@ fn draw(frame: &mut Frame, state: &PickerState, palette: &Palette) {
     let mut lines: Vec<Line> = Vec::new();
     if state.len() == 0 {
         lines.push(Line::from(Span::styled(
-            "No .recording files found here. Launch directly with: stacker replay <path>",
+            "No .recording files found here. Launch directly with: rsstacker replay <path>",
             Style::default().fg(palette.label),
         )));
     } else {

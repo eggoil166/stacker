@@ -1,11 +1,17 @@
 [package]
-name = "stacker"
+name = "rsstacker"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
+description = "Standalong terminal block-stacking game and replay viewer"
+license = "MIT"
+repository = "https://github.com/eggoil166/stacker"
+readme = "README.md"
+keywords = ["terminal", "game", "tui"]
+categories = ["games", "command-line-utilities"]
 
 [lib]
-name = "stacker"
+name = "rsstacker"
 path = "src/lib.rs"
 
 [dependencies]
@@ -16,3 +22,7 @@ ratatui = "0.30"
 toml = "0.8"
 dirs = "5"
 device_query = "2"
+
+[[bin]]
+name = "rsstacker"
+path = "src/main.rs"

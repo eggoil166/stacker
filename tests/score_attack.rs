@@ -1,10 +1,10 @@
 use std::path::Path;
 
 use serde::Deserialize;
-use stacker::engine::board::Board;
-use stacker::replay::load_recording;
-use stacker::score_attack::score_board_locks;
-use stacker::sim::ReplaySimulator;
+use rsstacker::engine::board::Board;
+use rsstacker::replay::load_recording;
+use rsstacker::score_attack::score_board_locks;
+use rsstacker::sim::ReplaySimulator;
 
 #[derive(Deserialize)]
 struct ScoreAttackCase {
@@ -18,7 +18,7 @@ struct ScoreAttackFixture {
     cases: Vec<ScoreAttackCase>,
 }
 
-fn per_lock_boards(replay: &stacker::replay::Replay) -> Vec<Board> {
+fn per_lock_boards(replay: &rsstacker::replay::Replay) -> Vec<Board> {
     let mut sim = ReplaySimulator::new(replay, 300);
     let mut boards = Vec::new();
     let mut seen = 0u32;

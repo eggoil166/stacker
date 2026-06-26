@@ -39,7 +39,7 @@ impl KeyMap {
                 if let Some(code) = parse_key(key) {
                     map.insert(code, *action);
                 } else {
-                    eprintln!("stacker: unknown key name in config: {key:?} (ignored)");
+                    eprintln!("rsstacker: unknown key name in config: {key:?} (ignored)");
                 }
             }
         }

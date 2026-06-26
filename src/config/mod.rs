@@ -244,7 +244,7 @@ impl Config {
         match toml::from_str::<ConfigFile>(text) {
             Ok(f) => Config::from_file(f),
             Err(e) => {
-                eprintln!("stacker: config parse error ({e}); using defaults");
+                eprintln!("rsstacker: config parse error ({e}); using defaults");
                 Config::default()
             }
         }
@@ -259,7 +259,7 @@ impl Config {
             match std::fs::read_to_string(&path) {
                 Ok(text) => Config::from_toml_str(&text),
                 Err(e) => {
-                    eprintln!("stacker: could not read {path:?} ({e}); using defaults");
+                    eprintln!("rsstacker: could not read {path:?} ({e}); using defaults");
                     Config::default()
                 }
             }
@@ -274,7 +274,7 @@ impl Config {
 }
 
 pub fn config_path() -> Option<PathBuf> {
-    dirs::config_dir().map(|d| d.join("stacker").join("config.toml"))
+    dirs::config_dir().map(|d| d.join("rsstacker").join("config.toml"))
 }
 
 pub fn default_toml() -> String {

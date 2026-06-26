@@ -1,4 +1,4 @@
-# stacker
+# rsstacker
 
 A standalone terminal app for playing a block-stacking game and reviewing saved
 recordings.
@@ -27,7 +27,7 @@ cargo run --release
 cargo run --release -- replay <file.recording>
 ```
 
-A standalone binary is produced at `target/release/stacker`.
+A standalone binary is produced at `target/release/rsstacker`.
 
 ## Controls
 
@@ -49,9 +49,9 @@ quit.
 
 On first run a config file is created at your OS config directory:
 
-- Linux: `~/.config/stacker/config.toml`
-- macOS: `~/Library/Application Support/stacker/config.toml`
-- Windows: `%APPDATA%\stacker\config.toml`
+- Linux: `~/.config/rsstacker/config.toml`
+- macOS: `~/Library/Application Support/rsstacker/config.toml`
+- Windows: `%APPDATA%\rsstacker\config.toml`
 
 Edit it and restart. The config screen shows the exact path and current values.
 

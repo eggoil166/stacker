@@ -5,16 +5,16 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     let result = match args.get(1).map(String::as_str) {
-        None => stacker::tui::run(),
+        None => rsstacker::tui::run(),
         Some("replay") => match args.get(2) {
-            Some(path) => stacker::tui::run_replay(path),
+            Some(path) => rsstacker::tui::run_replay(path),
             None => {
-                eprintln!("usage: stacker replay <file.recording>");
+                eprintln!("usage: rsstacker replay <file.recording>");
                 return ExitCode::from(2);
             }
         },
         _ => {
-            eprintln!("usage: stacker [replay <file.recording>]");
+            eprintln!("usage: rsstacker [replay <file.recording>]");
             return ExitCode::from(2);
         }
     };

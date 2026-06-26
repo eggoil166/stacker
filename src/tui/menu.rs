@@ -84,7 +84,7 @@ impl MenuState {
 pub fn render_menu(frame: &mut Frame, state: &MenuState, palette: &Palette) {
     let mut lines: Vec<Line> = vec![
         Line::from(Span::styled(
-            "stacker",
+            "rsstacker",
             Style::default()
                 .fg(palette.title)
                 .add_modifier(Modifier::BOLD),
@@ -122,7 +122,7 @@ pub fn render_menu(frame: &mut Frame, state: &MenuState, palette: &Palette) {
         Style::default().fg(palette.muted),
     )));
 
-    let block = Block::default().borders(Borders::ALL).title(" stacker ");
+    let block = Block::default().borders(Borders::ALL).title(" rsstacker ");
     let paragraph = Paragraph::new(Text::from(lines)).block(block);
     frame.render_widget(paragraph, frame.area());
 }
