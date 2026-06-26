@@ -1,2 +1,6 @@
-//! Pure TETR.IO simulation primitives, ported from the validated Python `ttr` engine.
-//! No I/O. Submodules are added in subsequent tasks.
+//! Pure simulation primitives with no terminal or file I/O.
+
+pub mod board;
+pub mod piece;
+pub mod prng;
+pub mod rotation;
