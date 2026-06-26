@@ -9,7 +9,7 @@ recordings.
   - **Endless**: open-ended practice with gradually increasing pressure.
   - **Line Race**: clear 40 lines as fast as possible.
   - **Score Attack**: score as much as possible against a two-minute clock.
-- **Replay**: load and watch a saved `.ttr` file with play/pause, seek,
+- **Replay**: load and watch a saved `.recording` file with play/pause, seek,
   variable speed, and frame stepping.
 - **Configurable**: handling, keybindings, and colors live in a TOML file.
 - Per-frame input timing, hold, projected landing cells, and live stats.
@@ -17,8 +17,23 @@ recordings.
 ## Requirements
 
 - Rust toolchain with `rustc` 1.88 or newer.
-- On Linux, X11 development libraries for raw keyboard polling in terminals that
-  do not expose key release events.
+
+The default build does not require X11 development libraries and should install
+on modern Wayland-based Linux systems:
+
+```sh
+cargo install rsstacker
+```
+
+Terminals with enhanced keyboard event support provide the best live-play input.
+Other terminals use a portable tap-style fallback. If you specifically want
+OS-level keyboard polling, build with the optional raw backend:
+
+```sh
+cargo install rsstacker --features raw-input
+```
+
+That optional raw backend may require X11 development libraries on Linux.
 
 ## Build And Run
 

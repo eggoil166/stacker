@@ -1,6 +1,6 @@
-use serde::Deserialize;
 use rsstacker::engine::board::Board;
 use rsstacker::engine::prng::generate_sequence;
+use serde::Deserialize;
 
 #[derive(Deserialize)]
 struct BoardCase {

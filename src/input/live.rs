@@ -1,5 +1,4 @@
-//! Live keyboard InputSource. Translates crossterm key events (Kitty protocol
-//! Press/Release where available) into game FrameInputs at frame granularity.
+//! Live keyboard InputSource backed by terminal key events.
 
 use std::io;
 
@@ -38,9 +37,7 @@ impl LiveInput {
         self.buffer.push(fi);
     }
 
-    /// Translate and buffer a crossterm key event. Press -> Down, Release -> Up.
-    /// Repeat events (auto-repeat / held) and unbound keys are ignored: DAS/ARR is
-    /// driven by the engine from the down/up edges, not by repeats.
+    /// Translates a terminal key event when press and release events are available.
     pub fn push(&mut self, key: KeyEvent) {
         let kind = match key.kind {
             KeyEventKind::Press => InputKind::Down,
@@ -53,6 +50,28 @@ impl LiveInput {
         self.buffer.push(FrameInput {
             subframe: 0.0,
             kind,
+            action,
+            hoisted: false,
+        });
+    }
+
+    /// Translates a terminal key event as a single tap for terminals without releases.
+    pub fn push_tap(&mut self, key: KeyEvent) {
+        if !matches!(key.kind, KeyEventKind::Press | KeyEventKind::Repeat) {
+            return;
+        }
+        let Some(action) = self.keymap.action(key.code) else {
+            return;
+        };
+        self.buffer.push(FrameInput {
+            subframe: 0.0,
+            kind: InputKind::Down,
+            action,
+            hoisted: false,
+        });
+        self.buffer.push(FrameInput {
+            subframe: 1.0,
+            kind: InputKind::Up,
             action,
             hoisted: false,
         });
@@ -75,13 +94,12 @@ impl InputSource for LiveInput {
     }
 }
 
-/// True if the terminal supports the Kitty keyboard protocol (real key release).
+/// True if the terminal supports enhanced keyboard events with key release data.
 pub fn kitty_supported() -> bool {
     terminal::supports_keyboard_enhancement().unwrap_or(false)
 }
 
-/// Enable key Release/Repeat reporting (no-op return Ok if unsupported; caller
-/// checks `kitty_supported()` first for the degraded-mode notice).
+/// Enables key release and repeat reporting.
 pub fn enable_kitty<W: io::Write>(w: &mut W) -> io::Result<()> {
     execute!(
         w,
@@ -133,6 +151,25 @@ mod tests {
         assert_eq!(inputs.len(), 1);
         assert_eq!(inputs[0].action, Action::MoveLeft);
         assert_eq!(inputs[0].kind, InputKind::Up);
+    }
+
+    #[test]
+    fn tap_fallback_pulses_press_and_repeat() {
+        let mut live = LiveInput::new();
+        live.push_tap(key(KeyCode::Left, KeyEventKind::Press));
+        live.push_tap(key(KeyCode::Right, KeyEventKind::Repeat));
+        live.push_tap(key(KeyCode::Char('q'), KeyEventKind::Press));
+        live.push_tap(key(KeyCode::Left, KeyEventKind::Release));
+        let inputs = live.frame_inputs(0);
+        assert_eq!(inputs.len(), 4);
+        assert_eq!(inputs[0].action, Action::MoveLeft);
+        assert_eq!(inputs[0].kind, InputKind::Down);
+        assert_eq!(inputs[1].action, Action::MoveLeft);
+        assert_eq!(inputs[1].kind, InputKind::Up);
+        assert_eq!(inputs[2].action, Action::MoveRight);
+        assert_eq!(inputs[2].kind, InputKind::Down);
+        assert_eq!(inputs[3].action, Action::MoveRight);
+        assert_eq!(inputs[3].kind, InputKind::Up);
     }
 
     #[test]

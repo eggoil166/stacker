@@ -1,7 +1,7 @@
 use std::path::Path;
 
-use serde::Deserialize;
 use rsstacker::replay::{KeyKind, load_recording};
+use serde::Deserialize;
 
 #[derive(Deserialize)]
 struct HandlingFx {

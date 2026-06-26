@@ -1,10 +1,10 @@
 use std::path::Path;
 
-use serde::Deserialize;
 use rsstacker::engine::board::Board;
 use rsstacker::replay::load_recording;
 use rsstacker::score_attack::score_board_locks;
 use rsstacker::sim::ReplaySimulator;
+use serde::Deserialize;
 
 #[derive(Deserialize)]
 struct ScoreAttackCase {

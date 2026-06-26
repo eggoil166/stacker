@@ -12,6 +12,7 @@ use ratatui::{DefaultTerminal, Frame};
 
 use crate::config::{Config, Palette};
 use crate::input::live::{disable_kitty, enable_kitty, kitty_supported};
+#[cfg(feature = "raw-input")]
 use crate::input::raw::RawInput;
 use crate::modes::{Game, Mode, Outcome};
 use crate::tui::board_view::render_board;
@@ -85,6 +86,7 @@ fn run_inner(
     kitty: bool,
 ) -> io::Result<bool> {
     let mut game = Game::new(mode, config, random_seed());
+    #[cfg(feature = "raw-input")]
     let mut raw = if kitty { None } else { Some(RawInput::new()) };
     let mut phase = PlayPhase::Playing;
     let mut last_outcome = Outcome::Running;
@@ -101,6 +103,9 @@ fn run_inner(
                             phase = PlayPhase::Paused;
                         } else if kitty {
                             game.input.push(key);
+                        } else {
+                            #[cfg(not(feature = "raw-input"))]
+                            game.input.push_tap(key);
                         }
                     }
                     PlayPhase::Paused | PlayPhase::GameOver => {
@@ -109,6 +114,7 @@ fn run_inner(
                                 OverlayAction::Resume => {
                                     phase = PlayPhase::Playing;
                                     last = Instant::now();
+                                    #[cfg(feature = "raw-input")]
                                     if let Some(raw) = raw.as_mut() {
                                         raw.reset();
                                     }
@@ -118,6 +124,7 @@ fn run_inner(
                                     last_outcome = Outcome::Running;
                                     phase = PlayPhase::Playing;
                                     last = Instant::now();
+                                    #[cfg(feature = "raw-input")]
                                     if let Some(raw) = raw.as_mut() {
                                         raw.reset();
                                     }
@@ -135,6 +142,7 @@ fn run_inner(
         if phase == PlayPhase::Playing {
             let now = Instant::now();
             while now.duration_since(last) >= FRAME {
+                #[cfg(feature = "raw-input")]
                 if let Some(raw) = raw.as_mut() {
                     for fi in raw.poll(&config.keybinds) {
                         game.input.push_frame_input(fi);
